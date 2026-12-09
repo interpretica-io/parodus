@@ -68,6 +68,15 @@ void listenerOnMessage(void * msg, size_t msgSize)
     ParodusInfo("Received msg from server\n");
     if(recivedMsg!=NULL) 
     {
+        /* ---- DEBUG: add here ---- */
+        {
+            size_t i, n = msgSize < 512 ? msgSize : 512;
+            char hex[512*2+1] = {0};
+            for (i = 0; i < n; i++) sprintf(hex + i*2, "%02x", ((unsigned char *)recivedMsg)[i]);
+            ParodusInfo("DEBUG raw msgSize=%zu, first %zu bytes: %s\n", msgSize, n, hex);
+        }
+        /* ---- end DEBUG ---- */
+
         /*** Decoding downstream recivedMsg to check destination ***/
         rv = wrp_to_struct(recivedMsg, msgSize, WRP_BYTES, &message);
 
@@ -76,7 +85,21 @@ void listenerOnMessage(void * msg, size_t msgSize)
             ParodusPrint("\nDecoded recivedMsg of size:%d\n", rv);
             msgType = message->msg_type;
             ParodusInfo("msgType received:%d\n", msgType);
-            
+
+            /* DEBUG: payload as decoded from the cloud message */
+            if (msgType == WRP_MSG_TYPE__CREATE || msgType == WRP_MSG_TYPE__UPDATE ||
+                msgType == WRP_MSG_TYPE__RETREIVE || msgType == WRP_MSG_TYPE__DELETE)
+            {
+                ParodusInfo("DEBUG crud: raw msgSize=%zu payload=%p payload_size=%zu dest=%s\n",
+                    msgSize, message->u.crud.payload, message->u.crud.payload_size,
+                    message->u.crud.dest ? message->u.crud.dest : "NULL");
+            }
+            else if (msgType == WRP_MSG_TYPE__REQ)
+            {
+                ParodusInfo("DEBUG req: raw msgSize=%zu payload=%p payload_size=%zu\n",
+                    msgSize, message->u.req.payload, message->u.req.payload_size);
+            }
+
             switch( message->msg_type )
             {
                 case WRP_MSG_TYPE__AUTH:
@@ -140,6 +163,7 @@ void listenerOnMessage(void * msg, size_t msgSize)
                             if( strcmp(dest, temp->service_name) == 0)
                             {
                                 ParodusPrint("sending to nanomsg client %s\n", dest);
+                                ParodusInfo("DEBUG forwarding %zu raw bytes to '%s'\n", msgSize, temp->url);
                                 bytes = nn_send(temp->sock, recivedMsg, msgSize, 0);
                                 ParodusInfo("sent downstream message to reg_client '%s'\n",temp->url);
                                 ParodusPrint("downstream bytes sent:%d\n", bytes);
