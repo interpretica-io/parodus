@@ -179,6 +179,7 @@ void *handle_upstream()
                 {
                     message->msg =buf;
                     message->len =bytes;
+                    message->heap = 0;
                     message->next=NULL;
                     pthread_mutex_lock (&nano_mut);
                     //Producer adds the nanoMsg into queue
@@ -316,6 +317,7 @@ void *processUpstreamMessage()
             /*** For MsgType 9 Perform Nanomsg client Registration else Send to server ***/	
             ParodusPrint("---- Decoding Upstream Msg ----\n");
 
+            msg = NULL;
             rv = wrp_to_struct( message->msg, message->len, WRP_BYTES, &msg );
             if(rv > 0)
             {
@@ -550,8 +552,8 @@ void *processUpstreamMessage()
                 ParodusError("Error in msgpack decoding for upstream\n");
             }
 
-			//nn_freemsg should not be done for parodus/tags/ CRUD requests as it is not received through nanomsg.
-			if ((msg && (msg->u.crud.source !=NULL) && wrp_does_service_match("parodus", msg->u.crud.source) == 0))
+			//nn_freemsg should not be done for parodus/tags/ CRUD responses as they are not received through nanomsg.
+			if (message->heap)
 			{
 				free(message->msg);
 			}

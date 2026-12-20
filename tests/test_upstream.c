@@ -342,10 +342,10 @@ void test_handleUpstreamNull()
 void test_handle_upstream()
 {
     numLoops = 1;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -388,10 +388,10 @@ void test_processUpstreamMessage()
 {
     numLoops = 1;
     metaPackSize = 20;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -424,10 +424,10 @@ void test_processUpstreamReqMessage()
 {
     numLoops = 1;
     metaPackSize = 20;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -457,10 +457,10 @@ void test_processUpstreamMessageInvalidPartner()
 {
     numLoops = 1;
     metaPackSize = 20;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -491,10 +491,10 @@ void test_processUpstreamMessageInvalidPartner()
 void test_processUpstreamMessageRegMsg()
 {
     numLoops = 1;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -553,10 +553,10 @@ void test_processUpstreamMessageRegMsg()
 void test_processUpstreamMessageRegMsgNoClients()
 {
     numLoops = 1;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -606,7 +606,7 @@ void err_processUpstreamMessage()
 void err_processUpstreamMessageDecodeErr()
 {
     numLoops = 1;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
     UpStreamMsgQ->next = NULL;
@@ -628,7 +628,7 @@ void err_processUpstreamMessageMetapackFailure()
 {
     numLoops = 1;
     metaPackSize = 0;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
     UpStreamMsgQ->next = NULL;
@@ -650,10 +650,10 @@ void err_processUpstreamMessageMetapackFailure()
 void err_processUpstreamMessageRegMsg()
 {
     numLoops = 1;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
-    UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->next->msg = "Second Message";
     UpStreamMsgQ->next->len = 15;
     UpStreamMsgQ->next->next = NULL;
@@ -765,7 +765,7 @@ void test_get_global_UpStreamMsgQ()
 void test_set_global_UpStreamMsgQ()
 {
 	static UpStreamMsg *UpStreamQ;
-    UpStreamQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamQ->msg = "First Message";
     UpStreamQ->len = 13;
     UpStreamQ->next = NULL;
@@ -791,7 +791,7 @@ void test_processUpstreamMsgCrud_nnfree()
     numLoops = 1;
     crud_test = 1;
     metaPackSize = 0;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
     UpStreamMsgQ->next = NULL;
@@ -810,7 +810,7 @@ void test_processUpstreamMsg_cloud_status()
 {
     numLoops = 1;
     metaPackSize = 20;
-	UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->msg = "First Message";
 	UpStreamMsgQ->len = 13;
 	UpStreamMsgQ->next= NULL;
@@ -839,12 +839,14 @@ void test_processUpstreamMsg_sendToClient()
 {
 	numLoops = 2;
 	metaPackSize = 20;
-	UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->msg = strdup("First Message");
+	UpStreamMsgQ->heap = 1;
 	UpStreamMsgQ->len = 13;
 	UpStreamMsgQ->next= NULL;
-	UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->next->msg = strdup("Second Message");
+	UpStreamMsgQ->next->heap = 1;
 	UpStreamMsgQ->next->len = 15;
 	UpStreamMsgQ->next->next = NULL;
 
@@ -878,12 +880,14 @@ void test_processUpstreamMsg_serviceNameNULL()
 {
 	numLoops = 1;
 	metaPackSize = 20;
-	UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->msg = strdup("First Message");
+	UpStreamMsgQ->heap = 1;
 	UpStreamMsgQ->len = 13;
 	UpStreamMsgQ->next= NULL;
-	UpStreamMsgQ->next = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ->next = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->next->msg = strdup("Second Message");
+	UpStreamMsgQ->next->heap = 1;
 	UpStreamMsgQ->next->len = 15;
 	UpStreamMsgQ->next->next = NULL;
 
@@ -908,7 +912,7 @@ void err_processUpstreamMsg_deviceID()
 	numLoops = 1;
 	metaPackSize = 20;
 	deviceIDNull = 1;
-	UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+	UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
 	UpStreamMsgQ->msg = "First Message";
 	UpStreamMsgQ->len = 13;
 	UpStreamMsgQ->next= NULL;

@@ -236,7 +236,7 @@ int validate_partner_id(wrp_msg_t *msg, partners_t **partnerIds)
 void test_message()
 {
     metaPackSize = 20;
-    UpStreamMsgQ = (UpStreamMsg *) malloc(sizeof(UpStreamMsg));
+    UpStreamMsgQ = (UpStreamMsg *) calloc(1, sizeof(UpStreamMsg));
     UpStreamMsgQ->msg = "First Message";
     UpStreamMsgQ->len = 13;
     UpStreamMsgQ->next = NULL;

@@ -40,6 +40,7 @@ typedef struct UpStreamMsg__
 {
 	void *msg;
 	size_t len;
+	int heap;	/* msg comes from malloc(), not from nn_recv() */
 	struct UpStreamMsg__ *next;
 } UpStreamMsg;
 

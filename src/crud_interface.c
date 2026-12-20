@@ -154,6 +154,7 @@ void addCRUDresponseToUpstreamQ(void *response_bytes, ssize_t response_size)
 	{
 		response->msg =(void *)response_bytes;
 		response->len =(int)response_size;
+		response->heap = 1;
 		response->next=NULL;
 		pthread_mutex_lock (get_global_nano_mut());
 		ParodusPrint("Mutex lock in CRUD response producer\n");
