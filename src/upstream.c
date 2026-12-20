@@ -482,8 +482,22 @@ void *processUpstreamMessage()
 										{
 											/* For Parodus CRUD queue. */
 											ParodusInfo("Create RetrieveMsg and add to parodus CRUD queue\n");
-											createUpstreamRetrieveMsg(msg, &retrieve_msg);
-											addCRUDmsgToQueue(retrieve_msg);
+											if((msg->u.crud.source == NULL) || (msg->u.crud.transaction_uuid == NULL))
+											{
+												ParodusError("Retrieve without source or transaction_uuid, ignoring it\n");
+											}
+											else if((0 == strncasecmp(device_id, msg->u.crud.source, device_id_len-1)) &&
+											        ('/' == msg->u.crud.source[device_id_len-1]) &&
+											        (0 == strncmp(PARODUS_SERVICE_NAME, &msg->u.crud.source[device_id_len], parodus_len-1)))
+											{
+												/* The answer would come back here as a new retrieve. */
+												ParodusError("Retrieve of parodus from parodus, ignoring it\n");
+											}
+											else
+											{
+												createUpstreamRetrieveMsg(msg, &retrieve_msg);
+												addCRUDmsgToQueue(retrieve_msg);
+											}
 										}
 										else
 										{
