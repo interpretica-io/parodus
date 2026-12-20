@@ -152,7 +152,8 @@ void listenerOnMessage(void * msg, size_t msgSize)
                         release_global_node ();
 
 			/* check Downstream dest for CRUD requests */
-			if(destFlag ==0 && strcmp("parodus", dest)==0)
+			if(destFlag ==0 && WRP_MSG_TYPE__REQ != msgType && WRP_MSG_TYPE__EVENT != msgType &&
+			   strcmp("parodus", dest)==0)
 			{
 							ParodusPrint("Received CRUD request : dest : %s\n", dest);
 							if ((message->u.crud.source == NULL) || (message->u.crud.transaction_uuid == NULL))
