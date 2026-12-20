@@ -1228,11 +1228,9 @@ const char *getWanState(void)
 
 const char *getCpeServiceState(void)
 {
-	#ifdef ENABLE_WEBCFGBIN	
 		pthread_mutex_lock (&config_mut);	
 		parStrncpy(cpe_service_state_cache, get_parodus_cfg()->cpe_service_state, sizeof(cpe_service_state_cache));
 		pthread_mutex_unlock (&config_mut);
-	#endif
 		ParodusPrint("cpe_service_state:%s\n", cpe_service_state_cache);
     return cpe_service_state_cache;
 }

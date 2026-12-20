@@ -281,19 +281,15 @@ void test_packMetaData_unpack_verify(void)
     val = find_map_value(map, WAN_STATE);
     CU_ASSERT_PTR_NOT_NULL(val);
     if (val) { CU_ASSERT_STRING_EQUAL(val, "Serviceable"); free(val); }
-
-    val = find_map_value(map, CPE_SERVICE_STATE);
-    CU_ASSERT_PTR_NOT_NULL(val);
-    if (val) { CU_ASSERT_STRING_EQUAL(val, "fully-manageable"); free(val); }
     #else
     val = find_map_value(map, WAN_STATE);
     CU_ASSERT_PTR_NOT_NULL(val);
     if (val) { CU_ASSERT_STRING_EQUAL(val, "Unknown"); free(val); }
+    #endif
 
     val = find_map_value(map, CPE_SERVICE_STATE);
     CU_ASSERT_PTR_NOT_NULL(val);
-    if (val) { CU_ASSERT_STRING_EQUAL(val, "unknown"); free(val); }    
-    #endif
+    if (val) { CU_ASSERT_STRING_EQUAL(val, "fully-manageable"); free(val); }
 
     msgpack_unpacked_destroy(&obj1);
     msgpack_unpacked_destroy(&obj2);

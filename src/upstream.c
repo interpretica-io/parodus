@@ -113,7 +113,16 @@ void packMetaData()
         };
     const data_t metapack = {METADATA_COUNT, meta_pack};
 
-    metaPackSize = wrp_pack_metadata( &metapack , &metadataPack );
+    void *newPack = NULL;
+    ssize_t newSize = wrp_pack_metadata( &metapack , &newPack );
+
+    /* A state change packs the metadata again: the old pack goes. */
+    if(metadataPack != NULL)
+    {
+        free(metadataPack);
+    }
+    metadataPack = newPack;
+    metaPackSize = (newSize > 0) ? (size_t) newSize : 0;
 
     if (metaPackSize > 0) 
     {
@@ -126,8 +135,12 @@ void packMetaData()
 }
 
 void clear_metadata(){
+    lock_metadata_mutex();
     if(metadataPack != NULL)
          free(metadataPack);
+    metadataPack = NULL;
+    metaPackSize = 0;
+    unlock_metadata_mutex();
 }
        
 /*
