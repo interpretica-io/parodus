@@ -188,6 +188,15 @@ static void sig_handler(int sig)
 		signal(SIGALRM, sig_handler); /* reset it to this function */
 		ParodusInfo("SIGALRM received!\n");
 	}
+	else if ( sig == SIGSEGV || sig == SIGBUS || sig == SIGFPE || sig == SIGILL )
+	{
+		/* The faulting instruction runs again when the handler returns:
+		   let the default action end the process instead. Nothing else
+		   runs here, as the fault may have left the heap or a lock of
+		   the logger in any state. */
+		signal(sig, SIG_DFL);
+		raise(sig);
+	}
 	else 
 	{
 		ParodusInfo("Signal %d received!\n", sig);
