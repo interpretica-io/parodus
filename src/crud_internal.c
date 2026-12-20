@@ -1564,6 +1564,12 @@ static int parse_dest_elements_to_string(wrp_msg_t *reqMsg, char *(*obj)[])
 			rv = i;
 		}
 
+		if (rv < 0)
+		{
+			ParodusError("dest has no scheme\n");
+			return -1;
+		}
+
 	   /* To break down individual dest elements from application field if any.
 	   e.g. application element tags/test to tags and test & store it in obj array. */
 

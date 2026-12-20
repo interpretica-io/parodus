@@ -134,7 +134,7 @@ int validate_partner_id(wrp_msg_t *msg, partners_t **partnerIds)
                 }
 		else if (matchFlag != 1 && partnerIds == NULL)
 		{
-			ParodusError("partner_id match not found: command line input %s , msg partner_id %s\n", temp, msg->u.event.partner_ids->partner_ids[0]);
+			ParodusError("partner_id match not found: command line input %s , msg partner_id %s\n", temp, (count > 0) ? msg->u.event.partner_ids->partner_ids[0] : "");
 			if(partnersList != NULL)
 			{
 				for(j=0; j<partnersList->count; j++)
@@ -153,15 +153,18 @@ int validate_partner_id(wrp_msg_t *msg, partners_t **partnerIds)
             else
             {
                 ParodusPrint("partner_ids list is NULL\n");
-                (*partnerIds) = (partners_t *) malloc(sizeof(partners_t) + (sizeof(char *) * partnersList->count));
-                (*partnerIds)->count = partnersList->count;
-                i=0;
-                for(j = 0; j<partnersList->count; j++)
+                if(partnerIds != NULL)
                 {
-                    (*partnerIds)->partner_ids[j] = (char *) malloc(sizeof(char) * 64);
-                    parStrncpy((*partnerIds)->partner_ids[j], partnersList->partner_ids[i], 64);
-                    ParodusPrint("(*partnerIds)->partner_ids[%lu] : %s\n",j,(*partnerIds)->partner_ids[j]);
-                    i++;
+                    (*partnerIds) = (partners_t *) malloc(sizeof(partners_t) + (sizeof(char *) * partnersList->count));
+                    (*partnerIds)->count = partnersList->count;
+                    i=0;
+                    for(j = 0; j<partnersList->count; j++)
+                    {
+                        (*partnerIds)->partner_ids[j] = (char *) malloc(sizeof(char) * 64);
+                        parStrncpy((*partnerIds)->partner_ids[j], partnersList->partner_ids[i], 64);
+                        ParodusPrint("(*partnerIds)->partner_ids[%lu] : %s\n",j,(*partnerIds)->partner_ids[j]);
+                        i++;
+                    }
                 }
             }
         }
@@ -171,7 +174,7 @@ int validate_partner_id(wrp_msg_t *msg, partners_t **partnerIds)
             {
                 count = (int) msg->u.req.partner_ids->count;
                 ParodusPrint("partner_ids count is %d\n",count);
-		ParodusInfo("Command line input is %s and msg partner_id is %s\n", temp,msg->u.req.partner_ids->partner_ids[0]);
+		ParodusInfo("Command line input is %s and msg partner_id is %s\n", temp, (count > 0) ? msg->u.req.partner_ids->partner_ids[0] : "");
                 for(i = 0; i < count; i++)
                 {
                     for(j = 0; j<partnersList->count; j++)

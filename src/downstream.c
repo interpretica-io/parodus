@@ -102,8 +102,11 @@ void listenerOnMessage(void * msg, size_t msgSize)
                         cJSON_AddStringToObject(response, "message", "Invalid partner_id");
                     } 
 
-                    destVal = strdup(((WRP_MSG_TYPE__EVENT == msgType) ? message->u.event.dest : 
-                              ((WRP_MSG_TYPE__REQ   == msgType) ? message->u.req.dest : message->u.crud.dest)));
+                    {
+                        const char *msgDest = (WRP_MSG_TYPE__EVENT == msgType) ? message->u.event.dest :
+                              ((WRP_MSG_TYPE__REQ   == msgType) ? message->u.req.dest : message->u.crud.dest);
+                        destVal = (msgDest != NULL) ? strdup(msgDest) : NULL;
+                    }
 
                     if( (destVal != NULL) && (ret >= 0) )
                     {
